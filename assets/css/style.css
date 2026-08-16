@@ -165,3 +165,75 @@ ul li::before {
     color: var(--light-purple);
     background-color: rgba(159, 122, 234, 0.1);
 }
+
+/* --- Estilo do Botão na Tela --- */
+.actions-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #0969da;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-download:hover {
+    background-color: #0752a8;
+}
+
+.btn-download:active {
+    transform: scale(0.98);
+}
+
+/* --- Ajustes para o PDF (@media print) --- */
+@media print {
+    /* Força o navegador a renderizar as cores e fundos (backgrounds/badges) */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Esconde botões de ação e itens que não devem ir para o papel */
+    .no-print {
+        display: none !important;
+    }
+
+    /* Remove margens e sombras do layout web para caber na folha A4 */
+    body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    /* Evita que blocos de experiência quebrem feio no meio da página */
+    .job, section {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Mantém os links legíveis sem sublinhados indesejados */
+    a {
+        text-decoration: none !important;
+        color: inherit !important;
+    }
+}
